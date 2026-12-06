@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roy Square Enterprise | Event Memories</title>
+<style>
+@property --r{syntax:'<percentage>';inherits:false;initial-value:0%}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0e0e12;--card:#18181f;--gold:#f5c542;--text:#f2f2f2;--dim:#9a9aa6}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #24242c}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.5px}
+.brand img{height:42px;width:auto;display:block}
+.brand span{font-size:1.05rem}
+.tools{display:flex;gap:8px}
+button{font:inherit;color:var(--text);background:var(--card);border:1px solid #2c2c36;border-radius:8px;padding:9px 14px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--gold);color:var(--gold)}
+.intro{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px;--r:0%;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
+.intro.open{animation:reveal 1.5s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes reveal{to{--r:150%}}
+.intro img{max-height:110px;max-width:70vw}
+.intro h1{font-size:clamp(1.8rem,6vw,3.6rem);letter-spacing:2px}
+.intro p{color:var(--dim)}
+.intro button{background:var(--gold);color:#000;border:0;padding:13px 34px;font-weight:700;font-size:1.05rem}
+.intro button:hover{color:#000;transform:scale(1.05)}
+.feat{display:flex;gap:16px;justify-content:center;align-items:center;padding:18px 16px 4px;flex-wrap:wrap}
+.feat h2{font-size:.8rem;letter-spacing:3px;color:var(--gold);width:100%;text-align:center;font-weight:600}
+.fc{width:150px;height:100px;border-radius:10px;overflow:hidden;border:2px solid var(--gold);cursor:pointer;position:relative;animation:glow 2.2s ease-in-out infinite}
+.fc img{width:100%;height:100%;object-fit:contain;display:block;transition:.4s}
+.fc:hover img{transform:scale(1.1)}
+@keyframes glow{50%{box-shadow:0 0 22px rgba(245,197,66,.55)}}
+.stage{flex:1;position:relative;perspective:1200px;min-height:440px;overflow:hidden;touch-action:pan-y;user-select:none}
+.card{position:absolute;left:50%;top:50%;width:min(68vw,380px);aspect-ratio:3/4;margin:calc(min(68vw,380px)*-.667) 0 0 calc(min(68vw,380px)*-.5);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;cursor:pointer}
+.card img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.card.sp{border:3px solid var(--gold);box-shadow:0 0 30px rgba(245,197,66,.45)}
+.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#000;font-weight:700;font-size:.75rem;padding:5px 10px;border-radius:20px;letter-spacing:1px}
+.nav{position:absolute;top:50%;z-index:200;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;padding:0;font-size:1.3rem;background:rgba(14,14,18,.8)}
+#prev{left:14px}#next{right:14px}
+.bar{height:3px;background:#24242c}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.bar.run i{animation:fill var(--t) linear forwards}
+@keyframes fill{to{width:100%}}
+footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:70vw}
+.dots b{width:8px;height:8px;border-radius:50%;background:#3a3a46;cursor:pointer}
+.dots b.on{background:var(--gold);transform:scale(1.4)}
+.dots b.s{outline:1px solid var(--gold)}
+#count{color:var(--dim);font-size:.9rem;min-width:60px;text-align:center}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:60;display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);text-align:center;padding:20px}
+@media(max-width:600px){.nav{width:38px;height:38px}.brand span{font-size:.9rem}.fc{width:120px;height:82px}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+<img src="logo.webp" alt="" onerror="this.remove()">
+<h1>Roy Square Enterprise</h1>
+<p>Event Memories</p>
+<button id="enter">Enter</button>
+</div>
+
+<header>
+<div class="brand"><img src="logo.png" alt="" onerror="this.remove()"><span>Roy Square Enterprise</span></div>
+<div class="tools">
+<button id="play">Pause</button>
+<button id="mute">Music: On</button>
+</div>
+</header>
+
+<section class="feat" id="feat"></section>
+
+<main class="stage" id="stage">
+<button class="nav" id="prev">&#10094;</button>
+<button class="nav" id="next">&#10095;</button>
+<div class="empty" id="empty">Loading memories...</div>
+</main>
+
+<div class="bar" id="bar"><i></i></div>
+
+<footer>
+<div id="count"></div>
+<div class="dots" id="dots"></div>
+<button id="shuffle">Shuffle</button>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+const DELAY=3500;
+const EXTS=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
+const $=id=>document.getElementById(id);
+const stage=$('stage'),bar=$('bar');
+let slides=[],cards=[],cur=0,timer=null,playing=true;
+
+const audio=new Audio('BCG.mpeg');
+audio.loop=true;
+audio.volume=.6;
+let muted=false;
+audio.play().catch(()=>{});
+
+function find(base){
+return new Promise(res=>{
+let i=0;
+const t=()=>{
+if(i>=EXTS.length)return res(null);
+const src='images/'+base+'.'+EXTS[i++];
+const im=new Image();
+im.onload=()=>res(src);
+im.onerror=t;
+im.src=src;
+};
+t();
+});
+}
+
+async function load(){
+const sp=(await Promise.all([find('special1'),find('special2')])).filter(Boolean);
+const normal=[];
+let n=1,miss=0;
+while(miss<4&&n<500){
+const s=await find(String(n));
+if(s){normal.push(s);miss=0}else miss++;
+n++;
+}
+return{sp,normal};
+}
+
+function build(sp,normal){
+const out=[];
+let k=0;
+normal.forEach((src,i)=>{
+out.push({src,s:false});
+if((i+1)%4===0&&sp.length){out.push({src:sp[k%sp.length],s:true});k++}
+});
+if(!out.some(o=>o.s))sp.forEach(src=>out.push({src,s:true}));
+return out;
+}
+
+function render(){
+cards.forEach(c=>c.remove());
+cards=slides.map((o,i)=>{
+const c=document.createElement('div');
+c.className='card'+(o.s?' sp':'');
+c.innerHTML='<img src="'+o.src+'" alt="">'+(o.s?'<div class="badge">&#9733; SPECIAL</div>':'');
+c.onclick=()=>{i===cur?openLb(o.src):go(i)};
+stage.appendChild(c);
+return c;
+});
+const d=$('dots');
+d.innerHTML='';
+slides.forEach((o,i)=>{
+const b=document.createElement('b');
+if(o.s)b.className='s';
+b.onclick=()=>go(i);
+d.appendChild(b);
+});
+}
+
+function layout(){
+const n=slides.length;
+cards.forEach((c,i)=>{
+let d=((i-cur)%n+n)%n;
+if(d>n/2)d-=n;
+const a=Math.abs(d);
+const show=a<=2;
+c.style.zIndex=100-a;
+c.style.opacity=show?(a===0?1:.75-a*.2):0;
+c.style.pointerEvents=show?'auto':'none';
+c.style.filter=a===0?'none':'brightness(.55)';
+c.style.transform='translateX('+(d*62)+'%) translateZ('+(-a*120)+'px) rotateY('+(-d*16)+'deg) scale('+(1-a*.1)+')';
+});
+[...$('dots').children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+$('count').textContent=(cur+1)+' / '+n;
+}
+
+function go(i){
+const n=slides.length;
+if(!n)return;
+cur=((i%n)+n)%n;
+layout();
+restart();
+}
+
+function restart(){
+clearTimeout(timer);
+bar.classList.remove('run');
+if(!playing||!slides.length)return;
+void bar.offsetWidth;
+bar.style.setProperty('--t',DELAY+'ms');
+bar.classList.add('run');
+timer=setTimeout(()=>go(cur+1),DELAY);
+}
+
+function openLb(src){
+$('lb').querySelector('img').src=src;
+$('lb').classList.add('on');
+clearTimeout(timer);
+bar.classList.remove('run');
+}
+$('lb').onclick=()=>{$('lb').classList.remove('on');restart()};
+
+$('prev').onclick=()=>go(cur-1);
+$('next').onclick=()=>go(cur+1);
+$('play').onclick=()=>{
+playing=!playing;
+$('play').textContent=playing?'Pause':'Play';
+restart();
+};
+$('mute').onclick=()=>{
+muted=!muted;
+audio.muted=muted;
+if(!muted)audio.play().catch(()=>{});
+$('mute').textContent=muted?'Music: Off':'Music: On';
+};
+$('shuffle').onclick=()=>{
+for(let i=slides.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[slides[i],slides[j]]=[slides[j],slides[i]]}
+render();go(0);
+};
+
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowRight')go(cur+1);
+else if(e.key==='ArrowLeft')go(cur-1);
+else if(e.key===' '){e.preventDefault();$('play').click()}
+else if(e.key==='Escape')$('lb').click();
+});
+
+let sx=null;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX});
+stage.addEventListener('pointerup',e=>{
+if(sx===null)return;
+const dx=e.clientX-sx;
+sx=null;
+if(Math.abs(dx)>50)go(dx<0?cur+1:cur-1);
+});
+stage.addEventListener('mouseenter',()=>{clearTimeout(timer);bar.classList.remove('run')});
+stage.addEventListener('mouseleave',restart);
+
+$('enter').onclick=()=>{
+audio.play().catch(()=>{});
+const i=$('intro');
+i.classList.add('open');
+setTimeout(()=>i.remove(),1600);
+};
+
+load().then(({sp,normal})=>{
+const f=$('feat');
+if(sp.length){
+f.innerHTML='<h2>&#9733; HIGHLIGHTS</h2>';
+}
+slides=build(sp,normal);
+if(!slides.length){$('empty').textContent='No images found in /images';return}
+$('empty').remove();
+render();
+sp.forEach(src=>{
+const d=document.createElement('div');
+d.className='fc';
+d.innerHTML='<img src="'+src+'" alt="">';
+d.onclick=()=>go(slides.findIndex(o=>o.src===src));
+f.appendChild(d);
+});
+go(0);
+});
+</script>
+</body>
+</html>
