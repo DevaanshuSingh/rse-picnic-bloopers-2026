@@ -146,7 +146,7 @@ cards.forEach(c=>c.remove());
 cards=slides.map((o,i)=>{
 const c=document.createElement('div');
 c.className='card'+(o.s?' sp':'');
-c.innerHTML='<img src="'+o.src+'" alt="">'+(o.s?'<div class="badge">&#9733; SPECIAL</div>':'');
+c.innerHTML='<img src="'+o.src+'" alt="">'+(o.s?'<div class="badge">&#9733;</div>':'');
 c.onclick=()=>{i===cur?openLb(o.src):go(i)};
 stage.appendChild(c);
 return c;
