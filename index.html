@@ -119,7 +119,7 @@ t();
 }
 
 async function load(){
-const sp=(await Promise.all([find('special1'),find('special2')])).filter(Boolean);
+const sp=(await Promise.all([find('special1'),find('special2'),find('special3'),find('special4')])).filter(Boolean);
 const normal=[];
 let n=1,miss=0;
 while(miss<4&&n<500){
