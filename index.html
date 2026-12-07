@@ -188,9 +188,9 @@
       overflow: hidden;
       padding: clamp(30px, 5vw, 48px) clamp(22px, 5vw, 42px);
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, .85);
+      border: 2px solid rgba(255, 255, 255, .85);
       border-radius: 22px;
-      background: rgba(255, 253, 250, .82);
+      background: rgba(255, 253, 250, 0.41);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
       box-shadow:
@@ -421,6 +421,10 @@
   <script>
     /* ---------- build clouds ---------- */
     /* [top %, width px, duration s, delay s (negative = already in motion), opacity, blur px] */
+
+
+    var SPEED = 2; // 2 = twice as fast, 3 = three times as fast
+
     (function () {
       var sky = [
         [6, 300, 70, -10, .80, 4],
@@ -451,7 +455,8 @@
           el.className = "cloud";
           el.style.setProperty("--top", c[0] + "%");
           el.style.setProperty("--w", c[1] + "px");
-          el.style.setProperty("--dur", c[2] + "s");
+          // el.style.setProperty("--dur", c[2] + "s");
+          el.style.setProperty("--dur", (c[2] / SPEED) + "s");
           el.style.setProperty("--delay", c[3] + "s");
           el.style.setProperty("--o", c[4]);
           el.style.setProperty("--b", c[5] + "px");
@@ -469,7 +474,7 @@
       var main = document.getElementById("main");
       var root = document.documentElement;
       var DURATION = 4600;   // ms for the cover to clear completely
-      var START_DELAY = 500; // short pause so the clouds are seen first
+      var START_DELAY = 150; // short pause so the clouds are seen first
       var MAX = 150;         // % radius needed to fully clear the screen
       var t0 = null;
 
