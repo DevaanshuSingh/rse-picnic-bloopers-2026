@@ -1,513 +1,563 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roy Square Enterprise | With Sincere Apologies</title>
-<style>
-  @property --veil {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: 0%;
-  }
-  @property --angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-  }
-  @property --shine {
-    syntax: '<percentage>';
-    inherits: false;
-    initial-value: -40%;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Roy Square Enterprise | Sincere Apology</title>
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --pink: #ff8fb1;
-    --pink-soft: #ffd6e5;
-    --yellow: #ffd972;
-    --yellow-soft: #fff2be;
-    --peach: #ffbfa3;
-    --cream: #fff9f5;
-    --ink: #3d2834;
-    --muted: #765a68;
-    --card: rgba(255, 252, 249, 0.78);
-  }
-
-  html, body { min-height: 100%; }
-
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 15% 18%, rgba(255, 217, 114, 0.55), transparent 46%),
-      radial-gradient(circle at 86% 22%, rgba(255, 143, 177, 0.48), transparent 48%),
-      radial-gradient(circle at 75% 84%, rgba(255, 191, 163, 0.52), transparent 50%),
-      radial-gradient(circle at 20% 82%, rgba(255, 214, 229, 0.65), transparent 48%),
-      linear-gradient(145deg, #fffaf6 0%, #fff0f5 50%, #fff8df 100%);
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 28px 18px;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* CSS Mask Reveal Veil on Page Load */
-  .veil {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    pointer-events: none;
-    background: radial-gradient(circle at 50% 45%, #fff6e5 0%, #ffd6e6 55%, #ffc7dc 100%);
-    -webkit-mask-image: radial-gradient(circle at 50% 48%, transparent var(--veil), #000 calc(var(--veil) + 18%));
-    mask-image: radial-gradient(circle at 50% 48%, transparent var(--veil), #000 calc(var(--veil) + 18%));
-    animation: openVeil 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes openVeil {
-    0% { --veil: 0%; opacity: 1; }
-    85% { --veil: 130%; opacity: 1; }
-    100% { --veil: 145%; opacity: 0; }
-  }
-
-  /* Soft CSS-masked ambient petals / glows */
-  .petals {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 45%, transparent 98%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 45%, transparent 98%);
-  }
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(2px);
-    opacity: 0.55;
-    animation: floatOrb 14s ease-in-out infinite alternate;
-  }
-  .orb.o1 {
-    width: 320px; height: 320px;
-    top: -60px; left: -60px;
-    background: radial-gradient(circle, var(--yellow), transparent 70%);
-  }
-  .orb.o2 {
-    width: 360px; height: 360px;
-    bottom: -90px; right: -70px;
-    background: radial-gradient(circle, var(--pink), transparent 70%);
-    animation-delay: -5s;
-  }
-  .orb.o3 {
-    width: 240px; height: 240px;
-    top: 48%; left: 72%;
-    background: radial-gradient(circle, var(--peach), transparent 72%);
-    animation-delay: -9s;
-  }
-  @keyframes floatOrb {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(24px, -28px, 0) scale(1.08); }
-  }
-
-  /* Main Apology Card with CSS-masked animated pastel border */
-  .card-wrap {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 560px;
-    border-radius: 30px;
-    padding: 2px;
-    animation: cardIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .card-wrap::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 2px;
-    background: conic-gradient(
-      from var(--angle),
-      #ff9ec0,
-      #ffe07d,
-      #ffbfa3,
-      #f8b4d9,
-      #ffe89e,
-      #ff9ec0
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    animation: spinBorder 9s linear infinite;
-    pointer-events: none;
-  }
-  @keyframes spinBorder {
-    to { --angle: 360deg; }
-  }
-  @keyframes cardIn {
-    0% {
-      opacity: 0;
-      transform: translateY(18px) scale(0.97);
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    100% {
+
+    :root {
+      --pink: #e9a9bb;
+      --peach: #f6d5c5;
+      --gold: #e9cf91;
+      --ink: #493943;
+      --muted: #89747d;
+      --border: #f0e3e3;
+      --reveal: 0%;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(18px, 4vw, 48px);
+      position: relative;
+      isolation: isolate;
+      overflow-x: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 15%, #ffebd9 0%, transparent 42%),
+        radial-gradient(ellipse at 88% 20%, #f9e0eb 0%, transparent 44%),
+        radial-gradient(ellipse at 70% 90%, #fcebdc 0%, transparent 45%),
+        linear-gradient(135deg, #fffaf6, #fff3f6 55%, #fff9ed);
+    }
+
+    /* ---------- soft ambient glows ---------- */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 35%, transparent 100%);
+    }
+
+    .glow {
+      position: absolute;
+      width: min(38vw, 380px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: .35;
+      animation: float 16s ease-in-out infinite alternate;
+    }
+
+    .glow.one {
+      background: #ffd8b9;
+      top: -12%;
+      left: -8%;
+    }
+
+    .glow.two {
+      background: #f3c5d8;
+      right: -10%;
+      bottom: -12%;
+      animation-delay: -7s;
+    }
+
+    @keyframes float {
+      to {
+        transform: translate3d(22px, -18px, 0) scale(1.08);
+      }
+    }
+
+    /* ---------- continuous travelling fog (behind the card) ---------- */
+    .fog-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, .55) 75%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, .55) 75%, transparent 100%);
+    }
+
+    .fog {
+      position: absolute;
+      inset: -30%;
+      will-change: transform;
+    }
+
+    .fog.a {
+      background:
+        radial-gradient(ellipse 34% 24% at 20% 36%, rgba(183, 255, 0, 0.95), rgba(255, 255, 255, .35) 55%, transparent 80%),
+        radial-gradient(ellipse 30% 26% at 76% 30%, rgba(255, 89, 141, 0.85), rgba(255, 218, 230, .28) 55%, transparent 80%),
+        radial-gradient(ellipse 36% 26% at 62% 78%, rgba(99, 156, 255, 0.9), rgba(255, 255, 255, .3) 55%, transparent 80%);
+      filter: blur(34px);
+      animation: fogA 26s ease-in-out infinite alternate;
+    }
+
+    .fog.b {
+      background:
+        radial-gradient(ellipse 32% 24% at 80% 60%, rgba(255, 236, 214, .9), rgba(255, 236, 214, .3) 55%, transparent 80%),
+        radial-gradient(ellipse 36% 26% at 28% 74%, rgba(255, 228, 238, .85), rgba(255, 228, 238, .26) 55%, transparent 80%),
+        radial-gradient(ellipse 28% 22% at 44% 22%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .3) 55%, transparent 80%);
+      filter: blur(46px);
+      opacity: .9;
+      animation: fogB 38s ease-in-out infinite alternate;
+    }
+
+    .fog.c {
+      background:
+        radial-gradient(ellipse 26% 18% at 12% 62%, rgba(255, 255, 255, .85), transparent 75%),
+        radial-gradient(ellipse 24% 18% at 90% 14%, rgba(255, 255, 255, .8), transparent 75%),
+        radial-gradient(ellipse 28% 18% at 52% 50%, rgba(250, 226, 236, .7), transparent 75%);
+      filter: blur(60px);
+      opacity: .8;
+      animation: fogC 52s linear infinite alternate;
+    }
+
+    @keyframes fogA {
+      0% {
+        transform: translate3d(-9%, 4%, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(8%, -5%, 0) scale(1.14);
+      }
+
+      100% {
+        transform: translate3d(-4%, 8%, 0) scale(1.05);
+      }
+    }
+
+    @keyframes fogB {
+      0% {
+        transform: translate3d(8%, -6%, 0) scale(1.1);
+      }
+
+      50% {
+        transform: translate3d(-8%, 5%, 0) scale(1);
+      }
+
+      100% {
+        transform: translate3d(9%, 3%, 0) scale(1.16);
+      }
+    }
+
+    @keyframes fogC {
+      0% {
+        transform: translate3d(-12%, 2%, 0) rotate(-2deg) scale(1.05);
+      }
+
+      100% {
+        transform: translate3d(12%, -3%, 0) rotate(2deg) scale(1.12);
+      }
+    }
+
+    /* ---------- opening fog veil (cleared with a CSS mask) ---------- */
+    .veil {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      pointer-events: none;
+      background: #fffaf5;
+      /* transparent = already cleared; black = fog still covering */
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, transparent calc(var(--reveal) - 28%), #000 var(--reveal));
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, transparent calc(var(--reveal) - 28%), #000 var(--reveal));
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+
+    .veil.done {
+      display: none;
+    }
+
+    .veil .fog {
+      inset: -20%;
+      opacity: 1;
+    }
+
+    .veil .fog.a {
+      background:
+        radial-gradient(ellipse 50% 40% at 25% 35%, #ffffff, rgba(255, 255, 255, .6) 55%, transparent 85%),
+        radial-gradient(ellipse 46% 40% at 78% 62%, #fbdfea, rgba(251, 223, 234, .6) 55%, transparent 85%),
+        radial-gradient(ellipse 44% 36% at 55% 15%, #fff1e2, transparent 80%);
+      filter: blur(40px);
+      animation: fogA 14s ease-in-out infinite alternate;
+    }
+
+    .veil .fog.b {
+      background:
+        radial-gradient(ellipse 48% 38% at 70% 25%, #ffffff, rgba(255, 255, 255, .55) 55%, transparent 85%),
+        radial-gradient(ellipse 44% 38% at 22% 78%, #fde6ee, transparent 80%);
+      filter: blur(50px);
+      opacity: .95;
+      animation: fogB 18s ease-in-out infinite alternate;
+    }
+
+    /* ---------- card ---------- */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 490px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(18px) scale(.985);
+      filter: blur(8px);
+      transition:
+        opacity 1.6s cubic-bezier(.22, 1, .36, 1),
+        transform 1.6s cubic-bezier(.22, 1, .36, 1),
+        filter 1.6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    main.show {
       opacity: 1;
       transform: translateY(0) scale(1);
+      filter: blur(0);
     }
-  }
 
-  .card {
-    position: relative;
-    background: var(--card);
-    border-radius: 28px;
-    padding: clamp(30px, 5vw, 48px) clamp(22px, 5vw, 42px);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow:
-      0 22px 60px rgba(188, 108, 138, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    text-align: center;
-  }
-
-  /* Shimmering CSS Mask Emblem */
-  .emblem {
-    width: 62px;
-    height: 62px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(135deg, #ffe3ec, #fff2bf);
-    box-shadow: 0 10px 26px rgba(255, 143, 177, 0.24);
-    position: relative;
-    overflow: hidden;
-  }
-  .emblem::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.85) 50%, transparent 75%);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
-    transform: translateX(var(--shine));
-    animation: shimmer 4.5s ease-in-out infinite;
-  }
-  @keyframes shimmer {
-    0%, 25% { --shine: -120%; }
-    65%, 100% { --shine: 140%; }
-  }
-  .emblem svg {
-    width: 30px;
-    height: 30px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .brand {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #b5547a;
-    background: linear-gradient(90deg, rgba(255, 214, 229, 0.65), rgba(255, 242, 190, 0.7));
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-  }
-
-  h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.65rem, 4.5vw, 2.2rem);
-    font-weight: 600;
-    line-height: 1.25;
-    margin-bottom: 16px;
-    background: linear-gradient(120deg, #9d3b66 0%, #c76b48 52%, #b57b16 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 50%, #000 60%, #000 100%);
-    -webkit-mask-size: 220% 100%;
-    mask-image: linear-gradient(90deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 50%, #000 60%, #000 100%);
-    mask-size: 220% 100%;
-    animation: titleGlow 5s ease-in-out infinite;
-  }
-  @keyframes titleGlow {
-    0%, 100% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-    50% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
-  }
-
-  .apology {
-    color: var(--muted);
-    font-size: clamp(0.98rem, 2.4vw, 1.06rem);
-    line-height: 1.75;
-    margin-bottom: 10px;
-  }
-
-  .apology-note {
-    color: var(--ink);
-    font-size: 0.96rem;
-    line-height: 1.65;
-    font-weight: 500;
-  }
-
-  .divider {
-    height: 1px;
-    width: 72%;
-    margin: 24px auto;
-    background: linear-gradient(90deg, transparent, #f3a8c3, #f7cf6b, transparent);
-  }
-
-  /* Contact box */
-  .contact {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .contact-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    padding: 11px 16px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 243, 224, 0.72));
-    border: 1px solid rgba(236, 165, 192, 0.35);
-    font-size: 0.94rem;
-    color: var(--ink);
-    text-decoration: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  }
-  .contact-item:hover {
-    transform: translateY(-2px);
-    border-color: rgba(235, 130, 170, 0.65);
-    box-shadow: 0 8px 20px rgba(225, 135, 168, 0.16);
-  }
-  .contact-label {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #b5547a;
-  }
-  .contact-value {
-    color: var(--ink);
-    font-weight: 500;
-    word-break: break-word;
-  }
-
-  /* Music Button */
-  .music-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 22px;
-    border-radius: 999px;
-    border: 1px solid rgba(235, 145, 175, 0.55);
-    background: linear-gradient(135deg, #ffe1ec, #fff0ba);
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 8px 22px rgba(238, 156, 180, 0.25);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .music-btn:hover {
-    transform: translateY(-1px) scale(1.02);
-    box-shadow: 0 12px 26px rgba(238, 156, 180, 0.35);
-  }
-  .music-btn:active { transform: scale(0.99); }
-
-  .bars {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 3px;
-    height: 14px;
-  }
-  .bars i {
-    display: block;
-    width: 3px;
-    height: 4px;
-    border-radius: 3px;
-    background: #c24f7c;
-    transition: height 0.2s ease;
-  }
-  .music-btn.playing .bars i { animation: wave 1s ease-in-out infinite; }
-  .music-btn.playing .bars i:nth-child(2) { animation-delay: 0.2s; }
-  .music-btn.playing .bars i:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes wave {
-    0%, 100% { height: 4px; }
-    50% { height: 14px; }
-  }
-
-  .music-hint {
-    margin-top: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    min-height: 1.1em;
-  }
-
-  /* Signature */
-  .signature {
-    margin-top: 26px;
-    padding-top: 16px;
-    border-top: 1px dashed rgba(215, 145, 172, 0.35);
-  }
-  .sign-warm {
-    font-size: 0.82rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-  }
-  .sign-name {
-    margin-top: 4px;
-    font-family: "Segoe Script", "Brush Script MT", Georgia, serif;
-    font-size: 1.45rem;
-    color: #9e3d67;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .veil, .orb, .card-wrap, .card-wrap::before, .emblem::after, h1, .music-btn.playing .bars i {
-      animation: none;
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 48px) clamp(22px, 5vw, 42px);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .85);
+      border-radius: 22px;
+      background: rgba(255, 253, 250, .82);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 18px 55px rgba(168, 111, 132, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .9);
     }
-    .veil { display: none; }
-  }
-</style>
+
+    .emblem {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fbe5e9, #fff0d8);
+      box-shadow: 0 5px 18px rgba(222, 155, 177, .16);
+    }
+
+    .emblem svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .brand {
+      display: block;
+      margin-bottom: 17px;
+      color: #b77a91;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 4.5vw, 34px);
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      background: linear-gradient(110deg, #a45c78, #c27b68, #aa8050);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .message {
+      max-width: 350px;
+      margin: auto;
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.85;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      margin: 27px auto 22px;
+      background: linear-gradient(90deg, transparent, #e6b6c4, #ead5a9, transparent);
+    }
+
+    .contact {
+      display: grid;
+      gap: 10px;
+      margin: 0 auto 23px;
+      width: 100%;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid #f0e3e3;
+      border-radius: 10px;
+      background: linear-gradient(120deg, #fff9f8, #fffaf0);
+      text-decoration: none;
+      transition: background .25s ease, border-color .25s ease;
+    }
+
+    .contact-item:hover {
+      background: #fff0f2;
+      border-color: #e9c4d0;
+    }
+
+    .contact-label {
+      color: #b77a91;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+
+    .signature {
+      font-family: "Segoe Script", "Brush Script MT", Georgia, serif;
+      font-size: 21px;
+      color: #a76680;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 25px;
+      padding: 10px 17px;
+      border: 1px solid #efd9df;
+      border-radius: 30px;
+      background: linear-gradient(120deg, #fff0f2, #fff7e8);
+      color: #916477;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .music-btn:hover {
+      background: #fce8ed;
+      transform: translateY(-1px);
+    }
+
+    .music-icon {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d68ca5;
+    }
+
+    .music-btn.playing .music-icon {
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        box-shadow: 0 0 0 6px rgba(214, 140, 165, .12);
+      }
+    }
+
+    @media (min-width: 1500px) {
+      main {
+        max-width: 540px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 18px;
+      }
+
+      .card {
+        border-radius: 18px;
+      }
+    }
+
+    /* Reduced motion: keep the experience, just make it calmer (never switched off) */
+    @media (prefers-reduced-motion: reduce) {
+      .fog.a { animation-duration: 60s; }
+      .fog.b { animation-duration: 80s; }
+      .fog.c { animation-duration: 100s; }
+      .glow { animation-duration: 40s; }
+    }
+  </style>
 </head>
-<body>
-  <div class="veil" id="veil" aria-hidden="true"></div>
 
-  <div class="petals" aria-hidden="true">
-    <div class="orb o1"></div>
-    <div class="orb o2"></div>
-    <div class="orb o3"></div>
+<body>
+  <!-- travelling fog, always behind the card -->
+  <div class="fog-layer" aria-hidden="true">
+    <div class="fog a"></div>
+    <div class="fog b"></div>
+    <div class="fog c"></div>
+  </div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+  </div>
+
+  <!-- opening fog, cleared automatically with a CSS mask -->
+  <div class="veil" id="veil" aria-hidden="true">
+    <div class="fog a"></div>
+    <div class="fog b"></div>
   </div>
 
   <audio id="bgm" src="BCG.mpeg" autoplay loop preload="auto"></audio>
 
-  <main class="card-wrap">
+  <main id="main">
     <section class="card">
+
       <div class="emblem" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
-          <path d="M12 21s-6.8-4.35-9.2-8.4C.9 9.4 2.4 5.2 6.1 4.4c2.2-.48 4.4.45 5.9 2.2 1.5-1.75 3.7-2.68 5.9-2.2 3.7.8 5.2 5 3.3 8.2C18.8 16.65 12 21 12 21Z" fill="url(#heartGrad)"/>
-          <defs>
-            <linearGradient id="heartGrad" x1="2" y1="4" x2="22" y2="21" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ff8fb1"/>
-              <stop offset="100%" stop-color="#ffc95c"/>
-            </linearGradient>
-          </defs>
+          <path d="M12 20.5S3 15 3 9.2C3 5.3 7.7 3 12 7.2 16.3 3 21 5.3 21 9.2c0 5.8-9 11.3-9 11.3Z" fill="#d98ca7" />
         </svg>
       </div>
 
       <span class="brand">Roy Square Enterprise</span>
+
       <h1>With a Sincere Apology</h1>
 
-      <p class="apology">
-        Because someone’s feelings were hurt, this content has been respectfully removed and is not available here.
+      <p class="message">
+        Because someone's feelings were hurt, this content has been respectfully removed and is not available here.
       </p>
-      <p class="apology-note">
-        I am truly sorry for any hurt caused. Please contact me personally if you would like the content.
-      </p>
-
-      <div class="divider" aria-hidden="true"></div>
-
+      <div class="divider"></div>
       <div class="contact">
-        <a class="contact-item" href="mailto:devaanshu111@gmail.com">
+        <a class="contact-item" href="mailto:@gmail.com">
           <span class="contact-label">Email</span>
-          <span class="contact-value">devaanshu111@gmail.com</span>
+          <span class="contact-value">@gmail.com</span>
         </a>
-        <!-- Add your phone number inside href="tel:..." and the span below -->
-        <a class="contact-item" href="tel:">
+        <a class="contact-item" href="tel:XXXXXXXX">
           <span class="contact-label">Phone</span>
-          <span class="contact-value" id="phoneNumber"></span>
+          <span class="contact-value" id="phoneNumber">XXXXXXXX</span>
         </a>
       </div>
 
-      <button type="button" class="music-btn" id="musicToggle" aria-pressed="false">
-        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="musicLabel">Playing Soft Music</span>
-      </button>
-      <p class="music-hint" id="musicHint"></p>
+      <div class="signature">Devaanshu Singh</div>
 
-      <footer class="signature">
-        <div class="sign-warm">Warmly &amp; Sincerely,</div>
-        <div class="sign-name">Devaanshu Singh</div>
-      </footer>
+      <button class="music-btn" id="musicToggle" type="button">
+        <span class="music-icon"></span>
+        <span id="musicLabel">Background Music</span>
+      </button>
+
     </section>
   </main>
 
   <script>
-    const audio = document.getElementById('bgm');
-    const btn = document.getElementById('musicToggle');
-    const label = document.getElementById('musicLabel');
-    const hint = document.getElementById('musicHint');
-    const veil = document.getElementById('veil');
+    /* ---------- fog reveal: JS drives the CSS mask so it works in every browser ---------- */
+    (function () {
+      var veil = document.getElementById("veil");
+      var main = document.getElementById("main");
+      var root = document.documentElement;
+      var DURATION = 4200;   // ms for the fog to clear completely
+      var START_DELAY = 350; // short pause so the fog is seen first
+      var MAX = 150;         // % radius needed to fully clear the screen
+      var t0 = null;
 
-    audio.loop = true;
-    audio.volume = 0.6;
-    let userPaused = false;
+      function ease(t) {     // easeInOutCubic for a soft, smooth clear
+        return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
 
-    setTimeout(() => {
-      if (veil) veil.remove();
-    }, 2000);
+      function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, Math.max(0, (now - t0) / DURATION));
+        root.style.setProperty("--reveal", (ease(p) * MAX).toFixed(2) + "%");
 
-    function setPlayingUI(playing) {
-      btn.classList.toggle('playing', playing);
-      btn.setAttribute('aria-pressed', String(playing));
-      label.textContent = playing ? 'Background Music On (Mute)' : 'Play Background Music';
-      hint.textContent = playing ? '' : 'Tap anywhere to start background music';
-    }
+        if (p > .22 && !main.classList.contains("show")) main.classList.add("show");
 
-    function removeUnlockers() {
-      document.removeEventListener('pointerdown', unlockOnGesture);
-      document.removeEventListener('touchstart', unlockOnGesture);
-      document.removeEventListener('click', unlockOnGesture);
-      document.removeEventListener('keydown', unlockOnGesture);
-    }
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          veil.classList.add("done");
+        }
+      }
 
-    function tryPlay() {
-      if (userPaused) return Promise.resolve(false);
-      return audio.play().then(() => {
-        setPlayingUI(true);
-        removeUnlockers();
-        return true;
-      }).catch(() => {
-        setPlayingUI(false);
-        return false;
+      window.addEventListener("load", function () {
+        setTimeout(function () { requestAnimationFrame(step); }, START_DELAY);
       });
+
+      /* safety net: never leave the page hidden */
+      setTimeout(function () {
+        main.classList.add("show");
+        veil.classList.add("done");
+      }, 9000);
+    })();
+
+    /* ---------- music ---------- */
+    const audio = document.getElementById("bgm");
+    const button = document.getElementById("musicToggle");
+    const label = document.getElementById("musicLabel");
+
+    audio.volume = 0.45;
+
+    function updateMusicUI() {
+      const playing = !audio.paused;
+      button.classList.toggle("playing", playing);
+      label.textContent = playing ? "Music Playing · Pause" : "Play Background Music";
     }
 
-    function unlockOnGesture() {
-      if (!userPaused) tryPlay();
+    async function startMusic() {
+      try {
+        await audio.play();
+        updateMusicUI();
+      } catch {
+        updateMusicUI();
+      }
     }
 
-    btn.addEventListener('click', (e) => {
+    button.addEventListener("click", async (e) => {
       e.stopPropagation();
       if (audio.paused) {
-        userPaused = false;
-        tryPlay();
+        await startMusic();
       } else {
-        userPaused = true;
         audio.pause();
-        removeUnlockers();
-        setPlayingUI(false);
+        updateMusicUI();
       }
     });
 
-    document.addEventListener('pointerdown', unlockOnGesture, { passive: true });
-    document.addEventListener('touchstart', unlockOnGesture, { passive: true });
-    document.addEventListener('click', unlockOnGesture);
-    document.addEventListener('keydown', unlockOnGesture);
-
-    window.addEventListener('DOMContentLoaded', () => {
-      tryPlay();
-      if (audio.paused) {
-        btn.click();
-        userPaused = false;
-      }
+    ["pointerdown", "keydown"].forEach(event => {
+      document.addEventListener(event, () => {
+        if (audio.paused) startMusic();
+      }, { once: true });
     });
-    tryPlay();
+
+    audio.addEventListener("play", updateMusicUI);
+    audio.addEventListener("pause", updateMusicUI);
+
+    startMusic();
   </script>
+
 </body>
+
 </html>
