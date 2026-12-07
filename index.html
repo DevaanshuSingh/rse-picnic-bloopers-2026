@@ -41,10 +41,10 @@
       font-family: "Segoe UI", Arial, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 12% 15%, #ffebd9 0%, transparent 42%),
-        radial-gradient(ellipse at 88% 20%, #f9e0eb 0%, transparent 44%),
-        radial-gradient(ellipse at 70% 90%, #fcebdc 0%, transparent 45%),
-        linear-gradient(135deg, #fffaf6, #fff3f6 55%, #fff9ed);
+        radial-gradient(ellipse at 12% 15%, #ffe4d0 0%, transparent 45%),
+        radial-gradient(ellipse at 88% 20%, #f8d9e6 0%, transparent 46%),
+        radial-gradient(ellipse at 70% 90%, #fbe3d0 0%, transparent 48%),
+        linear-gradient(135deg, #fff6ef, #fdecf1 55%, #fff5e1);
     }
 
     /* ---------- soft ambient glows ---------- */
@@ -87,99 +87,70 @@
       }
     }
 
-    /* ---------- continuous travelling fog (behind the card) ---------- */
-    .fog-layer {
+    /* ---------- clouds: white, transparent, travelling left -> right ---------- */
+    .sky {
       position: fixed;
       inset: 0;
       z-index: 1;
       overflow: hidden;
       pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, .55) 75%, transparent 100%);
-      mask-image: radial-gradient(ellipse at center, #000 40%, rgba(0, 0, 0, .55) 75%, transparent 100%);
     }
 
-    .fog {
+    .cloud {
       position: absolute;
-      inset: -30%;
+      left: 0;
+      top: var(--top);
+      width: var(--w);
+      height: calc(var(--w) * .26);
+      margin-left: calc(var(--w) * -1);
+      border-radius: 999px;
+      background: #fff;
+      opacity: var(--o);
+      filter: blur(var(--b)) drop-shadow(0 12px 16px rgba(226, 160, 182, .22));
+      animation: drift var(--dur) linear var(--delay) infinite;
       will-change: transform;
     }
 
-    .fog.a {
-      background:
-        radial-gradient(ellipse 34% 24% at 20% 36%, rgba(183, 255, 0, 0.95), rgba(255, 255, 255, .35) 55%, transparent 80%),
-        radial-gradient(ellipse 30% 26% at 76% 30%, rgba(255, 89, 141, 0.85), rgba(255, 218, 230, .28) 55%, transparent 80%),
-        radial-gradient(ellipse 36% 26% at 62% 78%, rgba(99, 156, 255, 0.9), rgba(255, 255, 255, .3) 55%, transparent 80%);
-      filter: blur(34px);
-      animation: fogA 26s ease-in-out infinite alternate;
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
     }
 
-    .fog.b {
-      background:
-        radial-gradient(ellipse 32% 24% at 80% 60%, rgba(255, 236, 214, .9), rgba(255, 236, 214, .3) 55%, transparent 80%),
-        radial-gradient(ellipse 36% 26% at 28% 74%, rgba(255, 228, 238, .85), rgba(255, 228, 238, .26) 55%, transparent 80%),
-        radial-gradient(ellipse 28% 22% at 44% 22%, rgba(255, 255, 255, .9), rgba(255, 255, 255, .3) 55%, transparent 80%);
-      filter: blur(46px);
-      opacity: .9;
-      animation: fogB 38s ease-in-out infinite alternate;
+    .cloud::before {
+      left: 14%;
+      top: -62%;
+      width: 40%;
+      height: 165%;
     }
 
-    .fog.c {
-      background:
-        radial-gradient(ellipse 26% 18% at 12% 62%, rgba(255, 255, 255, .85), transparent 75%),
-        radial-gradient(ellipse 24% 18% at 90% 14%, rgba(255, 255, 255, .8), transparent 75%),
-        radial-gradient(ellipse 28% 18% at 52% 50%, rgba(250, 226, 236, .7), transparent 75%);
-      filter: blur(60px);
-      opacity: .8;
-      animation: fogC 52s linear infinite alternate;
+    .cloud::after {
+      right: 16%;
+      top: -92%;
+      width: 50%;
+      height: 205%;
     }
 
-    @keyframes fogA {
-      0% {
-        transform: translate3d(-9%, 4%, 0) scale(1);
+    @keyframes drift {
+      from {
+        transform: translate3d(0, 0, 0);
       }
 
-      50% {
-        transform: translate3d(8%, -5%, 0) scale(1.14);
-      }
-
-      100% {
-        transform: translate3d(-4%, 8%, 0) scale(1.05);
+      to {
+        transform: translate3d(calc(100vw + var(--w) * 2), 0, 0);
       }
     }
 
-    @keyframes fogB {
-      0% {
-        transform: translate3d(8%, -6%, 0) scale(1.1);
-      }
-
-      50% {
-        transform: translate3d(-8%, 5%, 0) scale(1);
-      }
-
-      100% {
-        transform: translate3d(9%, 3%, 0) scale(1.16);
-      }
-    }
-
-    @keyframes fogC {
-      0% {
-        transform: translate3d(-12%, 2%, 0) rotate(-2deg) scale(1.05);
-      }
-
-      100% {
-        transform: translate3d(12%, -3%, 0) rotate(2deg) scale(1.12);
-      }
-    }
-
-    /* ---------- opening fog veil (cleared with a CSS mask) ---------- */
+    /* ---------- opening cloud cover (cleared with a CSS mask) ---------- */
     .veil {
       position: fixed;
       inset: 0;
       z-index: 10;
       overflow: hidden;
       pointer-events: none;
-      background: #fffaf5;
-      /* transparent = already cleared; black = fog still covering */
+      background: linear-gradient(160deg, #f8d6e3, #fde6d8 55%, #fff0d6);
       -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, transparent calc(var(--reveal) - 28%), #000 var(--reveal));
       mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, transparent calc(var(--reveal) - 28%), #000 var(--reveal));
       -webkit-mask-repeat: no-repeat;
@@ -188,29 +159,6 @@
 
     .veil.done {
       display: none;
-    }
-
-    .veil .fog {
-      inset: -20%;
-      opacity: 1;
-    }
-
-    .veil .fog.a {
-      background:
-        radial-gradient(ellipse 50% 40% at 25% 35%, #ffffff, rgba(255, 255, 255, .6) 55%, transparent 85%),
-        radial-gradient(ellipse 46% 40% at 78% 62%, #fbdfea, rgba(251, 223, 234, .6) 55%, transparent 85%),
-        radial-gradient(ellipse 44% 36% at 55% 15%, #fff1e2, transparent 80%);
-      filter: blur(40px);
-      animation: fogA 14s ease-in-out infinite alternate;
-    }
-
-    .veil .fog.b {
-      background:
-        radial-gradient(ellipse 48% 38% at 70% 25%, #ffffff, rgba(255, 255, 255, .55) 55%, transparent 85%),
-        radial-gradient(ellipse 44% 38% at 22% 78%, #fde6ee, transparent 80%);
-      filter: blur(50px);
-      opacity: .95;
-      animation: fogB 18s ease-in-out infinite alternate;
     }
 
     /* ---------- card ---------- */
@@ -405,34 +353,30 @@
       }
     }
 
-    /* Reduced motion: keep the experience, just make it calmer (never switched off) */
+    /* Reduced motion: clouds stay visible, they just drift more slowly */
     @media (prefers-reduced-motion: reduce) {
-      .fog.a { animation-duration: 60s; }
-      .fog.b { animation-duration: 80s; }
-      .fog.c { animation-duration: 100s; }
-      .glow { animation-duration: 40s; }
+      .sky .cloud {
+        animation-duration: calc(var(--dur) * 2.5);
+      }
+
+      .glow {
+        animation-duration: 40s;
+      }
     }
   </style>
 </head>
 
 <body>
-  <!-- travelling fog, always behind the card -->
-  <div class="fog-layer" aria-hidden="true">
-    <div class="fog a"></div>
-    <div class="fog b"></div>
-    <div class="fog c"></div>
-  </div>
-
   <div class="ambient" aria-hidden="true">
     <div class="glow one"></div>
     <div class="glow two"></div>
   </div>
 
-  <!-- opening fog, cleared automatically with a CSS mask -->
-  <div class="veil" id="veil" aria-hidden="true">
-    <div class="fog a"></div>
-    <div class="fog b"></div>
-  </div>
+  <!-- continuous clouds travelling left to right, always behind the card -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <!-- opening cloud cover, cleared automatically with a CSS mask -->
+  <div class="veil" id="veil" aria-hidden="true"></div>
 
   <audio id="bgm" src="BCG.mpeg" autoplay loop preload="auto"></audio>
 
@@ -454,13 +398,13 @@
       </p>
       <div class="divider"></div>
       <div class="contact">
-        <a class="contact-item" href="mailto:@gmail.com">
+        <a class="contact-item" href="mailto:devaanshu111@gmail.com">
           <span class="contact-label">Email</span>
-          <span class="contact-value">@gmail.com</span>
+          <span class="contact-value">devaanshu111@gmail.com</span>
         </a>
-        <a class="contact-item" href="tel:XXXXXXXX">
+        <a class="contact-item" href="tel:8584955982">
           <span class="contact-label">Phone</span>
-          <span class="contact-value" id="phoneNumber">XXXXXXXX</span>
+          <span class="contact-value" id="phoneNumber">8584955982</span>
         </a>
       </div>
 
@@ -475,17 +419,61 @@
   </main>
 
   <script>
-    /* ---------- fog reveal: JS drives the CSS mask so it works in every browser ---------- */
+    /* ---------- build clouds ---------- */
+    /* [top %, width px, duration s, delay s (negative = already in motion), opacity, blur px] */
+    (function () {
+      var sky = [
+        [6, 300, 70, -10, .80, 4],
+        [14, 190, 48, -30, .65, 3],
+        [24, 230, 55, -38, .70, 4],
+        [36, 380, 90, -60, .78, 5],
+        [47, 210, 52, -42, .62, 3],
+        [58, 270, 62, -20, .72, 4],
+        [69, 340, 80, -48, .80, 5],
+        [80, 240, 58, -5, .68, 4],
+        [90, 400, 95, -70, .78, 5]
+      ];
+      var cover = [
+        [-4, 520, 16, -2, 1, 6],
+        [8, 640, 20, -9, 1, 7],
+        [20, 560, 15, -5, 1, 6],
+        [32, 700, 22, -14, 1, 7],
+        [44, 600, 17, -1, 1, 6],
+        [56, 680, 21, -11, 1, 7],
+        [68, 560, 16, -6, 1, 6],
+        [80, 640, 19, -13, 1, 7],
+        [92, 580, 18, -3, 1, 6]
+      ];
+
+      function build(container, list) {
+        list.forEach(function (c) {
+          var el = document.createElement("div");
+          el.className = "cloud";
+          el.style.setProperty("--top", c[0] + "%");
+          el.style.setProperty("--w", c[1] + "px");
+          el.style.setProperty("--dur", c[2] + "s");
+          el.style.setProperty("--delay", c[3] + "s");
+          el.style.setProperty("--o", c[4]);
+          el.style.setProperty("--b", c[5] + "px");
+          container.appendChild(el);
+        });
+      }
+
+      build(document.getElementById("sky"), sky);
+      build(document.getElementById("veil"), cover);
+    })();
+
+    /* ---------- cloud cover clears automatically (JS drives the CSS mask) ---------- */
     (function () {
       var veil = document.getElementById("veil");
       var main = document.getElementById("main");
       var root = document.documentElement;
-      var DURATION = 4200;   // ms for the fog to clear completely
-      var START_DELAY = 350; // short pause so the fog is seen first
+      var DURATION = 4600;   // ms for the cover to clear completely
+      var START_DELAY = 500; // short pause so the clouds are seen first
       var MAX = 150;         // % radius needed to fully clear the screen
       var t0 = null;
 
-      function ease(t) {     // easeInOutCubic for a soft, smooth clear
+      function ease(t) {
         return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
@@ -503,9 +491,12 @@
         }
       }
 
-      window.addEventListener("load", function () {
+      function start() {
         setTimeout(function () { requestAnimationFrame(step); }, START_DELAY);
-      });
+      }
+
+      if (document.readyState === "complete") start();
+      else window.addEventListener("load", start);
 
       /* safety net: never leave the page hidden */
       setTimeout(function () {
